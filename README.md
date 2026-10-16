@@ -1,9 +1,10 @@
+
 # Tela de música com ESP32-S3
 
-Uma telinha de mesa que mostra a música que está tocando: capa do álbum girando em 3D, título, artista, letra sincronizada e barra de progresso. Sem música, vira relógio.
+Uma telinha de mesa que mostra a música que está tocando: capa do álbum girando em 3D, título, artista, letra sincronizada e barra de progresso.
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Tela mostrando Comfortably Numb, do Pink Floyd, com a capa girando em 3D e a letra sincronizada" width="300">
+  <img width="300" height="438" alt="demo" src="https://github.com/user-attachments/assets/47f4db39-1b10-4b41-a39d-d1f41cfd559b" />
 </p>
 
 A música pode vir de duas fontes, escolhidas na página de configuração da tela:
