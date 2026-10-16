@@ -2,6 +2,10 @@
 
 Uma telinha de mesa que mostra a música que está tocando: capa do álbum girando em 3D, título, artista, letra sincronizada e barra de progresso. Sem música, vira relógio.
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Tela mostrando Comfortably Numb, do Pink Floyd, com a capa girando em 3D e a letra sincronizada" width="300">
+</p>
+
 A música pode vir de duas fontes, escolhidas na página de configuração da tela:
 
 | Modo | Como funciona | Precisa de |
@@ -10,6 +14,25 @@ A música pode vir de duas fontes, escolhidas na página de configuração da te
 | **Programa no PC** | o `pc/tela_pc.py` lê o que está tocando no Windows e envia para a tela. Funciona com qualquer player (Spotify, YouTube Music, navegador). | Windows 10/11 e Python. **Não conecta nenhuma conta.** |
 
 A letra vem do [LRCLIB](https://lrclib.net), gratuito e sem cadastro.
+
+## Caso de estudo
+
+Este projeto é um estudo de sistemas embarcados de ponta a ponta: do hardware na bancada até o programa rodando no microcontrolador, sem nada pronto no meio do caminho.
+
+| Etapa | O que foi feito |
+|---|---|
+| **Hardware** | escolha das peças, solda das barras de pinos e ligação da tela ao ESP32-S3 pelo barramento SPI, com alimentação em 3,3 V e brilho controlado por PWM |
+| **Firmware em C/C++** | código escrito do zero sobre o framework Arduino para ESP32, que roda em cima do ESP-IDF e do FreeRTOS |
+| **Compilação** | projeto no VS Code com PlatformIO, compilação cruzada com o compilador Xtensa (o código é compilado no PC para a arquitetura do ESP32) e dados pessoais injetados a partir do `.env` |
+| **Gravação** | envio do firmware pela USB nativa do ESP32-S3 e acompanhamento pelo monitor serial |
+
+O que o projeto exercita na prática:
+
+- **Comunicação com periféricos:** a tela ILI9341 é controlada por SPI a 40 MHz, e cada quadro é montado na memória e enviado de uma vez para não piscar.
+- **Multitarefa com FreeRTOS:** as consultas pela internet levam de centenas de milissegundos a alguns segundos. Por isso rodam numa tarefa própria no núcleo 0, enquanto o núcleo 1 só desenha. Os dois conversam por uma estrutura compartilhada protegida por mutex, e os comandos da página chegam à tarefa de rede por uma fila.
+- **Gerência de memória:** a capa, a letra e as respostas da internet ficam nos 8 MB de PSRAM, deixando a RAM interna para o Wi-Fi e o HTTPS.
+- **Rede e segurança:** HTTPS com verificação de certificado, login OAuth do Spotify feito no próprio ESP, com o token renovado sozinho e guardado na memória flash.
+- **Processamento de imagem:** a capa em JPEG é decodificada direto em 128×128, a cor de destaque sai de um histograma de matiz e o giro em 3D é desenhado coluna por coluna, com perspectiva, sem biblioteca de 3D.
 
 ## Peças
 
@@ -128,6 +151,8 @@ As escolhas ficam salvas no ESP.
 ├── pc/
 │   ├── tela_pc.py               programa do modo PC
 │   └── requirements.txt
+├── docs/
+│   └── demo.gif                 animação deste README
 ├── .env.exemplo
 └── README.md
 ```
