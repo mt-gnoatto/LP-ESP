@@ -136,10 +136,8 @@ As escolhas ficam salvas no ESP.
 
 | Problema | Solução |
 |---|---|
-| `tela.local` não abre | use o IP. VPNs como o Tailscale e placas de rede virtuais atrapalham o `.local` no Windows. |
 | O programa do PC não acha a tela | confira o `TELA_IP` no `.env` e se o modo PC está escolhido na página |
 | Letra atrasada ou adiantada | ajuste **Adiantar a letra** na página |
-| "Access is denied" na porta COM | feche o monitor serial antes de gravar |
 | Cores trocadas ou imagem com ruído | veja os comentários em `firmware/src/tela.h` |
 
 ## Limitações
