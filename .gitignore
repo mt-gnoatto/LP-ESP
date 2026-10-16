@@ -1,0 +1,21 @@
+# segredos
+.env
+
+# PlatformIO
+.pio/
+.cache/
+compile_commands.json
+
+# Python
+__pycache__/
+
+# VS Code (mantém só as recomendações de extensões)
+**/.vscode/*
+!**/.vscode/extensions.json
+
+# Claude Code (configurações locais)
+**/.claude/settings.local.json
+
+# sistema
+.DS_Store
+Thumbs.db
